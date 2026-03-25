@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Đăng nhập / Đăng ký</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    text-align: center;
+}
+
+.box {
+    background: #1e293b;
+    padding: 20px;
+    margin: 50px auto;
+    width: 300px;
+    border-radius: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    background: #22c55e;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="registerBox">
+    <h2>Đăng ký</h2>
+    <input type="text" id="regUser" placeholder="Tên tài khoản">
+    <input type="password" id="regPass" placeholder="Mật khẩu">
+    <button onclick="register()">Đăng ký</button>
+    <p onclick="showLogin()" style="cursor:pointer;">Đã có tài khoản? Đăng nhập</p>
+</div>
+
+<div class="box" id="loginBox" style="display:none;">
+    <h2>Đăng nhập</h2>
+    <input type="text" id="logUser" placeholder="Tên tài khoản">
+    <input type="password" id="logPass" placeholder="Mật khẩu">
+    <button onclick="login()">Đăng nhập</button>
+    <p onclick="showRegister()" style="cursor:pointer;">Chưa có tài khoản? Đăng ký</p>
+</div>
+
+<script>
+function showLogin() {
+    document.getElementById("registerBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+}
+
+function showRegister() {
+    document.getElementById("registerBox").style.display = "block";
+    document.getElementById("loginBox").style.display = "none";
+}
+
+// Đăng ký
+function register() {
+    let user = document.getElementById("regUser").value;
+    let pass = document.getElementById("regPass").value;
+
+    if(user === "" || pass === "") {
+        alert("Nhập đầy đủ!");
+        return;
+    }
+
+    localStorage.setItem("user", user);
+    localStorage.setItem("pass", pass);
+
+    alert("Đăng ký thành công!");
+    showLogin();
+}
+
+// Đăng nhập
+function login() {
+    let user = document.getElementById("logUser").value;
+    let pass = document.getElementById("logPass").value;
+
+    let savedUser = localStorage.getItem("user");
+    let savedPass = localStorage.getItem("pass");
+
+    if(user === savedUser && pass === savedPass) {
+        alert("Đăng nhập thành công!");
+    } else {
+        alert("Sai tài khoản hoặc mật khẩu!");
+    }
+}
+</script>
+
+</body>
+</html>
